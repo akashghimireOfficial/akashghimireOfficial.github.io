@@ -5,107 +5,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akash Ghimire</title>
   <meta name="description" content="Akash Ghimire, M.Sc. student at the University of Alberta working on 3D computer vision, inverse rendering, and physically based rendering.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <nav class="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Akash Ghimire</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="cv.pdf">CV</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
 
-    <header class="intro">
-      <div class="intro-text">
-        <h1>Akash Ghimire</h1>
-        <p class="role">M.Sc. Student, Electrical and Computer Engineering<br>University of Alberta</p>
-        <p class="links">
-          <a href="mailto:aghimir2@ualberta.ca">Email</a>
-          <span>/</span>
-          <a href="cv.pdf">CV</a>
-          <span>/</span>
-          <a href="https://github.com/akashghimireOfficial">GitHub</a>
-          <span>/</span>
-          <a href="https://www.linkedin.com/in/akash-ghimire-985173252/">LinkedIn</a>
-        </p>
+    <header class="hero" id="about">
+      <div class="avatar">
+        <span>AG</span>
+        <!-- Add a square photo named photo.jpg next to this file; the initials show until it exists. -->
+        <img src="photo.jpg" alt="Akash Ghimire" onerror="this.remove()">
       </div>
-      <!-- Add a square photo named photo.jpg next to this file; it is hidden until the file exists. -->
-      <img class="photo" src="photo.jpg" alt="Akash Ghimire" onerror="this.remove()">
+      <div class="hero-text">
+        <h1>Akash Ghimire</h1>
+        <p class="role">M.Sc. Student, Electrical and Computer Engineering<br>
+          <a href="https://www.ece.ualberta.ca/~lcheng5/">Vision and Learning Lab</a>, University of Alberta</p>
+        <div class="icon-links">
+          <a href="mailto:aghimir2@ualberta.ca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email</a>
+          <a href="cv.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+            CV</a>
+          <a href="https://github.com/akashghimireOfficial">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            GitHub</a>
+          <a href="https://www.linkedin.com/in/akash-ghimire-985173252/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn</a>
+        </div>
+      </div>
     </header>
 
+    <p class="callout">I am applying to Ph.D. programs starting in Fall 2027.</p>
+
     <section>
-      <h2>About</h2>
       <p>
         I am an M.Sc. student in Electrical and Computer Engineering at the University of Alberta, advised by
-        <a href="https://www.ece.ualberta.ca/~lcheng5/">Prof. Li Cheng</a> in the Vision and Learning Lab.
-        I work on 3D computer vision and graphics, mainly inverse rendering: recovering the geometry, materials,
-        and lighting of a scene from images, so that it can be relit and edited with physically based rendering.
+        <a href="https://www.ece.ualberta.ca/~lcheng5/">Prof. Li Cheng</a>.
+        I work on 3D computer vision and graphics, mainly <strong>inverse rendering</strong>: recovering the geometry,
+        materials, and lighting of a scene from images, so that it can be relit and edited with physically based rendering.
       </p>
       <p>
-        Before Alberta, I received my B.S.E. in Integrated System Engineering from Inha University, where I worked
-        on human action recognition and pose estimation with Prof. Hakil Kim.
+        Before Alberta, I received my B.S.E. in Integrated System Engineering from Inha University, where I worked on
+        human action recognition and pose estimation with Prof. Hakil Kim.
       </p>
-      <p class="highlight">I am applying to Ph.D. programs starting in Fall 2027.</p>
+      <div class="chips">
+        <span>3D Computer Vision</span>
+        <span>Feed-forward 3D Reconstruction</span>
+        <span>Inverse Rendering</span>
+        <span>Physically Based Rendering</span>
+        <span>Generative AI</span>
+        <span>Vision &amp; Graphics</span>
+      </div>
     </section>
 
-    <section>
-      <h2>Research Interests</h2>
-      <p>
-        3D computer vision, feed-forward 3D reconstruction, inverse rendering, physically based rendering,
-        generative AI, and the intersection of computer vision and graphics.
-      </p>
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><span class="when">Sep 2024</span><span>Joined the University of Alberta as an M.Sc. student with Prof. Li Cheng, supported by the Stanley G. Jones Master's Scholarship.</span></li>
+        <li><span class="when">Feb 2024</span><span>Graduated from Inha University with a B.S.E. in Integrated System Engineering.</span></li>
+        <li><span class="when">2023</span><span>SSRT, our skeleton–RGB transformer for fine-grained action recognition, published in <em>IEEE Access</em>.</span></li>
+        <li><span class="when">2022</span><span>Our study of pose estimation and synthetic data for elderly fall detection published in <em>IEEE Access</em>.</span></li>
+      </ul>
     </section>
 
-    <section>
+    <section id="research">
       <h2>Current Research</h2>
-      <div class="item">
-        <h3>Inverse rendering under compact high-intensity light</h3>
-        <p>
-          Recovering geometry, materials, and HDR lighting with Gaussian splatting from multi-view images of
-          scenes lit by the sun or studio spotlights, so that cast shadows and highlights are explained by the
-          recovered lighting instead of being baked into the materials.
-        </p>
-      </div>
-      <div class="item">
-        <h3>Feed-forward inverse rendering</h3>
-        <p>
-          Exploring multi-view models that predict materials and light sources in a single forward pass,
-          without per-scene optimization.
-        </p>
+      <div class="cards">
+        <div class="card">
+          <h3>Inverse rendering under compact high-intensity light</h3>
+          <p>
+            Recovering geometry, materials, and HDR lighting with Gaussian splatting from multi-view images of scenes
+            lit by the sun or studio spotlights, so that cast shadows and highlights are explained by the recovered
+            lighting instead of being baked into the materials.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Feed-forward inverse rendering</h3>
+          <p>
+            Exploring multi-view models that predict materials and light sources in a single forward pass,
+            without per-scene optimization.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section id="publications">
       <h2>Publications</h2>
-      <div class="item pub">
-        <h3>SSRT: A Sequential Skeleton RGB Transformer to Recognize Fine-Grained Human-Object Interactions and Action Recognition</h3>
-        <p class="authors"><strong>Akash Ghimire</strong>, Vijay Kakani, Hakil Kim</p>
-        <p class="venue"><em>IEEE Access</em>, 2023 &nbsp;
-          <a href="https://doi.org/10.1109/ACCESS.2023.3278974">[Paper]</a></p>
-      </div>
-      <div class="item pub">
-        <h3>Exploring Human Pose Estimation and the Usage of Synthetic Data for Elderly Fall Detection in Real-World Surveillance</h3>
-        <p class="authors">Sardor Juraev*, <strong>Akash Ghimire</strong>*, Jumabek Alikhanov, Vijay Kakani, Hakil Kim</p>
-        <p class="venue"><em>IEEE Access</em>, 2022 &nbsp;
-          <a href="https://doi.org/10.1109/ACCESS.2022.3203174">[Paper]</a></p>
+      <div class="pubs" id="pub-list">
+        <div class="pub">
+          <span class="venue-tag">IEEE Access 2023</span>
+          <h3>SSRT: A Sequential Skeleton RGB Transformer to Recognize Fine-Grained Human-Object Interactions and Action Recognition</h3>
+          <p class="authors"><strong>Akash Ghimire</strong>, Vijay Kakani, Hakil Kim</p>
+          <p class="pub-links">
+            <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10130506">PDF</a>
+            <a href="https://doi.org/10.1109/ACCESS.2023.3278974">DOI</a>
+          </p>
+        </div>
+        <div class="pub">
+          <span class="venue-tag">IEEE Access 2022</span>
+          <h3>Exploring Human Pose Estimation and the Usage of Synthetic Data for Elderly Fall Detection in Real-World Surveillance</h3>
+          <p class="authors">Sardor Juraev*, <strong>Akash Ghimire</strong>*, Jumabek Alikhanov, Vijay Kakani, Hakil Kim</p>
+          <p class="pub-links">
+            <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9870817">PDF</a>
+            <a href="https://doi.org/10.1109/ACCESS.2022.3203174">DOI</a>
+          </p>
+        </div>
       </div>
       <p class="note">* Equal contribution</p>
     </section>
 
-    <section>
+    <section id="education">
       <h2>Education</h2>
-      <div class="row">
-        <div>
-          <strong>University of Alberta</strong>, M.Sc. in Electrical and Computer Engineering<br>
-          <span class="muted">Stanley G. Jones Master's Scholarship</span>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date">2024 – 2027</div>
+          <div>
+            <h3>University of Alberta</h3>
+            <p>M.Sc. in Electrical and Computer Engineering (expected Sep 2027)</p>
+            <p class="muted">Advisor: Prof. Li Cheng · Stanley G. Jones Master's Scholarship</p>
+          </div>
         </div>
-        <div class="date">2024 &ndash; 2027 (expected)</div>
-      </div>
-      <div class="row">
-        <div>
-          <strong>Inha University</strong>, B.S.E. in Integrated System Engineering<br>
-          <span class="muted">Merit-based scholarships in every year of study</span>
+        <div class="t-item">
+          <div class="t-date">2019 – 2024</div>
+          <div>
+            <h3>Inha University</h3>
+            <p>B.S.E. in Integrated System Engineering</p>
+            <p class="muted">Merit-based scholarships in every year of study</p>
+          </div>
         </div>
-        <div class="date">2019 &ndash; 2024</div>
       </div>
     </section>
 
-    <footer>Last updated December 2026</footer>
+    <footer>© 2026 Akash Ghimire · Last updated December 2026</footer>
   </main>
 </body>
 </html>
