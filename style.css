@@ -180,7 +180,13 @@ p { margin: 0 0 14px; }
 
 /* Featured publication with image (used once a paper has a teaser) */
 .pub.featured { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; }
-.pub.featured img { width: 100%; border-radius: 8px; border: 1px solid var(--rule); }
+.pub.featured img, .pub.featured video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+}
 
 /* Education timeline */
 .timeline { border-left: 2px solid var(--rule); margin-left: 6px; }
