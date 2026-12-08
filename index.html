@@ -1,177 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akash Ghimire</title>
-  <meta name="description" content="Akash Ghimire, M.Sc. student at the University of Alberta working on 3D computer vision, inverse rendering, and physically based rendering.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8">
+    <title>Akash Ghimire</title>
+    <meta name="author" content="Akash Ghimire">
+    <meta name="description" content="Akash Ghimire, M.Sc. student at the University of Alberta working on 3D computer vision, inverse rendering, and physically based rendering.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Akash Ghimire">
+    <meta property="og:description" content="M.Sc. student at the University of Alberta working on 3D computer vision and inverse rendering.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+    <style>
+      /* Text badge for a paper without a figure (same size as an image thumbnail). */
+      .thumb-badge {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background-color: #dbe9f8;
+        color: var(--text);
+        text-align: center;
+      }
+      .thumb-badge .acronym { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
+      .thumb-badge .sub { font-size: 12px; margin-top: 4px; }
+      .misc-links div { margin: 2px 0; }
+      @media (max-width: 640px) {
+        .thumb-badge .acronym { font-size: 20px; }
+        .thumb-badge .sub { font-size: 10px; }
+      }
+    </style>
+  </head>
 
-  <nav class="topnav">
-    <div class="nav-inner">
-      <a class="brand" href="#">Akash Ghimire</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="cv.pdf">CV</a>
-      </div>
-    </div>
-  </nav>
-
-  <main>
-
-    <header class="hero" id="about">
-      <div class="avatar">
-        <span>AG</span>
-        <!-- Add a square photo named photo.jpg next to this file; the initials show until it exists. -->
-        <img src="photo.jpg" alt="Akash Ghimire" onerror="this.remove()">
-      </div>
-      <div class="hero-text">
-        <h1>Akash Ghimire</h1>
-        <p class="role">M.Sc. Student, Electrical and Computer Engineering<br>
-          <a href="https://www.ece.ualberta.ca/~lcheng5/">Vision and Learning Lab</a>, University of Alberta</p>
-        <div class="icon-links">
-          <a href="mailto:aghimir2@ualberta.ca">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email</a>
-          <a href="cv.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>
-            CV</a>
-          <a href="https://github.com/akashghimireOfficial">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-            GitHub</a>
-          <a href="https://www.linkedin.com/in/akash-ghimire-985173252/">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn</a>
-        </div>
-      </div>
-    </header>
-
-    <p class="callout">I am applying to Ph.D. programs starting in Fall 2027.</p>
-
-    <section>
-      <p>
-        I am an M.Sc. student in Electrical and Computer Engineering at the University of Alberta, advised by
-        <a href="https://www.ece.ualberta.ca/~lcheng5/">Prof. Li Cheng</a>.
-        I work on 3D computer vision and graphics, mainly <strong>inverse rendering</strong>: recovering the geometry,
-        materials, and lighting of a scene from images, so that it can be relit and edited with physically based rendering.
-      </p>
-      <p>
-        Before Alberta, I received my B.S.E. in Integrated System Engineering from Inha University, where I worked on
-        human action recognition and pose estimation with Prof. Hakil Kim.
-      </p>
-      <div class="chips">
-        <span>3D Computer Vision</span>
-        <span>Feed-forward 3D Reconstruction</span>
-        <span>Inverse Rendering</span>
-        <span>Physically Based Rendering</span>
-        <span>Generative AI</span>
-        <span>Vision &amp; Graphics</span>
-      </div>
-    </section>
-
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><span class="when">Sep 2024</span><span>Joined the University of Alberta as an M.Sc. student with Prof. Li Cheng, supported by the Stanley G. Jones Master's Scholarship.</span></li>
-        <li><span class="when">Feb 2024</span><span>Graduated from Inha University with a B.S.E. in Integrated System Engineering.</span></li>
-        <li><span class="when">2023</span><span>SSRT, our skeleton–RGB transformer for fine-grained action recognition, published in <em>IEEE Access</em>.</span></li>
-        <li><span class="when">2022</span><span>Our study of pose estimation and synthetic data for elderly fall detection published in <em>IEEE Access</em>.</span></li>
-      </ul>
-    </section>
-
-    <section id="research">
-      <h2>Current Research</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Inverse rendering under compact high-intensity light (<a href="reshade-gs/">ReShade-GS</a>)</h3>
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">Akash Ghimire</h1>
           <p>
-            Recovering geometry, materials, and HDR lighting with Gaussian splatting from multi-view images of scenes
-            lit by the sun or studio spotlights, so that cast shadows and highlights are explained by the recovered
-            lighting instead of being baked into the materials.
+            I'm an M.Sc. student in Electrical and Computer Engineering at the <a href="https://www.ualberta.ca/">University of Alberta</a>,
+            where I work with <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a> in the Vision and Learning Lab on 3D computer vision and graphics.
           </p>
-        </div>
-        <div class="card">
-          <h3>Feed-forward inverse rendering</h3>
           <p>
-            Exploring multi-view models that predict materials and light sources in a single forward pass,
-            without per-scene optimization.
+            Before that, I did my B.S.E. in Integrated System Engineering at Inha University in South Korea,
+            where I worked on human action recognition and pose estimation with Hakil Kim.
+          </p>
+          <p>
+            <strong>I am applying to Ph.D. programs starting in Fall 2027.</strong>
+          </p>
+          <p class="bio-links">
+            <a href="mailto:aghimir2@ualberta.ca">Email</a> &nbsp;/&nbsp;
+            <a href="cv.pdf">CV</a> &nbsp;/&nbsp;
+            <a href="https://github.com/akashghimireOfficial">GitHub</a> &nbsp;/&nbsp;
+            <a href="https://www.linkedin.com/in/akash-ghimire-985173252/">LinkedIn</a>
           </p>
         </div>
-      </div>
-    </section>
+        <div class="bio-photo">
+          <!-- Add a square photo as images/photo.jpg; until then the initials badge is shown. -->
+          <img src="images/photo.jpg" alt="Akash Ghimire" width="400" height="400"
+               onerror="this.onerror=null; this.src='images/profile_placeholder.svg';">
+        </div>
+      </header>
 
-    <section id="publications">
-      <h2>Publications</h2>
-      <div class="pubs" id="pub-list">
-        <div class="pub featured">
-          <a href="reshade-gs/" aria-label="ReShade-GS results">
-            <video autoplay muted loop playsinline preload="metadata" poster="images/reshade_thumb.jpg" width="416" height="238">
-              <source src="images/reshade_thumb.mp4" type="video/mp4">
-            </video>
-          </a>
-          <div>
-            <span class="venue-tag">Under submission</span>
-            <h3><a href="reshade-gs/">ReShade-GS: Unbake to Reshade</a></h3>
-            <p class="authors"><strong>Akash Ghimire</strong>, Hang Zhou, Li Cheng</p>
-            <p class="pub-links">
-              <a href="reshade-gs/">Results</a>
-            </p>
+      <section class="section-header">
+        <h2>Research</h2>
+        <p>
+          I'm interested in 3D computer vision, feed-forward 3D reconstruction, inverse rendering, physically based rendering,
+          and generative AI. Most of my current work is about recovering the geometry, materials, and lighting of real scenes
+          from images, so that they can be relit and edited. Some papers are <span class="highlight">highlighted</span>.
+        </p>
+      </section>
+
+      <section class="papers">
+      <article class="paper highlighted">
+        <div class="paper-media">
+          <div class="one">
+            <div class="two">
+              <video muted loop playsinline preload="none">
+                <source src="images/reshade_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <img src="images/reshade_still.jpg" alt="ReShade-GS: Unbake to Reshade" width="160" height="160">
           </div>
         </div>
-        <div class="pub">
-          <span class="venue-tag">IEEE Access 2023</span>
-          <h3>SSRT: A Sequential Skeleton RGB Transformer to Recognize Fine-Grained Human-Object Interactions and Action Recognition</h3>
-          <p class="authors"><strong>Akash Ghimire</strong>, Vijay Kakani, Hakil Kim</p>
-          <p class="pub-links">
-            <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10130506">PDF</a>
-            <a href="https://doi.org/10.1109/ACCESS.2023.3278974">DOI</a>
-          </p>
+        <div class="paper-info">
+          <a href="reshade-gs/" class="papertitle">ReShade-GS: Unbake to Reshade</a>
+          <div class="paper-authors"><strong>Akash Ghimire</strong>, Hang Zhou, <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a></div>
+          <div class="paper-venue"><em>Under submission</em></div>
+          <div class="paper-links"><a href="reshade-gs/">project page</a></div>
+          <p class="paper-desc">Recovering clean materials and compact light sources such as the sun from multi-view images,
+            so that cast shadows come from the recovered lighting instead of being baked into the albedo.</p>
         </div>
-        <div class="pub">
-          <span class="venue-tag">IEEE Access 2022</span>
-          <h3>Exploring Human Pose Estimation and the Usage of Synthetic Data for Elderly Fall Detection in Real-World Surveillance</h3>
-          <p class="authors">Sardor Juraev*, <strong>Akash Ghimire</strong>*, Jumabek Alikhanov, Vijay Kakani, Hakil Kim</p>
-          <p class="pub-links">
-            <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9870817">PDF</a>
-            <a href="https://doi.org/10.1109/ACCESS.2022.3203174">DOI</a>
-          </p>
-        </div>
-      </div>
-      <p class="note">* Equal contribution</p>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="timeline">
-        <div class="t-item">
-          <div class="t-date">2024 – 2027</div>
-          <div>
-            <h3>University of Alberta</h3>
-            <p>M.Sc. in Electrical and Computer Engineering (expected Sep 2027)</p>
-            <p class="muted">Advisor: Prof. Li Cheng · Stanley G. Jones Master's Scholarship</p>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <div class="thumb-badge"><span class="acronym">SSRT</span><span class="sub">Skeleton + RGB</span></div>
           </div>
         </div>
-        <div class="t-item">
-          <div class="t-date">2019 – 2024</div>
-          <div>
-            <h3>Inha University</h3>
-            <p>B.S.E. in Integrated System Engineering</p>
-            <p class="muted">Merit-based scholarships in every year of study</p>
+        <div class="paper-info">
+          <a href="https://doi.org/10.1109/ACCESS.2023.3278974" class="papertitle">SSRT: A Sequential Skeleton RGB Transformer to Recognize Fine-Grained Human-Object Interactions and Action Recognition</a>
+          <div class="paper-authors"><strong>Akash Ghimire</strong>, Vijay Kakani, Hakil Kim</div>
+          <div class="paper-venue"><em>IEEE Access</em>, 2023</div>
+          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10130506">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2023.3278974">DOI</a></div>
+          <p class="paper-desc">Skeleton and RGB streams, fused with transformer cross-attention, recognize fine-grained human–object
+            interactions that share similar motion.</p>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="images/fall_thumb.jpg" alt="Pose estimation on real-world surveillance footage" width="160" height="160">
           </div>
         </div>
-      </div>
-    </section>
+        <div class="paper-info">
+          <a href="https://doi.org/10.1109/ACCESS.2022.3203174" class="papertitle">Exploring Human Pose Estimation and the Usage of Synthetic Data for Elderly Fall Detection in Real-World Surveillance</a>
+          <div class="paper-authors">Sardor Juraev*, <strong>Akash Ghimire</strong>*, Jumabek Alikhanov, Vijay Kakani, Hakil Kim</div>
+          <div class="paper-venue"><em>IEEE Access</em>, 2022 &nbsp;(* equal contribution)</div>
+          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9870817">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2022.3203174">DOI</a></div>
+          <p class="paper-desc">A benchmark of top-down and bottom-up pose estimators on real surveillance footage of elderly people,
+            with synthetic data to improve fall detection.</p>
+        </div>
+      </article>
+      </section>
 
-    <footer>© 2026 Akash Ghimire · Last updated December 2026</footer>
-  </main>
-</body>
+      <section class="section-header">
+        <h2>Miscellanea</h2>
+      </section>
+
+      <section class="papers">
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #c8e0f4;">
+            <h2>Education</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div>M.Sc., Electrical and Computer Engineering, <a href="https://www.ualberta.ca/">University of Alberta</a>, 2024 – 2027 (expected)</div>
+          <div>B.S.E., Integrated System Engineering, Inha University, 2019 – 2024</div>
+        </div>
+      </div>
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #f6d3a8;">
+            <h2>Awards</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div>Stanley G. Jones Master's Scholarship, University of Alberta, 2024</div>
+          <div>Merit-based scholarships in every year of study, Inha University, 2019 – 2024</div>
+        </div>
+      </div>
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #edd892;">
+            <h2>Teaching</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div>Teaching Assistant, Python Programming, Inha University, 2023</div>
+          <div>Tutor, Computer Programming (C and Python), Inha University, 2020</div>
+        </div>
+      </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Website template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      document.querySelectorAll('.paper').forEach(function(card) {
+        var thumb = card.querySelector('.one');
+        if (!thumb) return;
+        var video = thumb.querySelector('.two video');
+        if (video && window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
+          card.addEventListener('mouseleave', function() { video.pause(); });
+        }
+        var moved = false;
+        thumb.addEventListener('touchstart', function() { moved = false; }, {passive: true});
+        thumb.addEventListener('touchmove', function() { moved = true; }, {passive: true});
+        thumb.addEventListener('touchend', function() {
+          if (moved) return;
+          var active = !card.classList.contains('hover-active');
+          document.querySelectorAll('.paper.hover-active').forEach(function(other) {
+            other.classList.remove('hover-active');
+            var ov = other.querySelector('.two video');
+            if (ov) ov.pause();
+          });
+          if (active) {
+            card.classList.add('hover-active');
+            if (video) video.play().catch(function() {});
+          }
+        }, {passive: true});
+      });
+    </script>
+  </body>
 </html>

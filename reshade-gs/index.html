@@ -2,135 +2,188 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="description"
+        content="ReShade-GS recovers relightable Gaussian scenes under compact high-intensity light such as the sun: clean materials without baked-in shadows, and lighting that reproduces sharp cast shadows.">
+  <meta name="keywords" content="ReShade-GS, inverse rendering, Gaussian splatting, relighting">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReShade-GS: Unbake to Reshade</title>
-  <meta name="description" content="ReShade-GS recovers relightable Gaussian scenes under compact high-intensity light such as the sun: clean materials without baked-in shadows, and lighting that reproduces sharp cast shadows.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
   <style>
-    main.wide { max-width: 1000px; }
-    .paper-head { text-align: center; margin-bottom: 28px; }
-    .paper-head h1 { font-size: 2.5rem; margin: 10px 0 12px; }
-    .paper-head h1 .name { color: var(--accent); }
-    .paper-head .authors-line { font-size: 1.1rem; margin: 0 0 2px; }
-    .paper-head .authors-line a { font-weight: 500; }
-    .paper-head .affil { color: var(--muted); margin: 0 0 16px; }
-    .soon {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--panel);
-      border: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    .summary { max-width: 820px; margin: 0 auto 8px; font-size: 1.05rem; text-align: center; color: #3d444d; }
-    .clip { margin: 0 0 30px; }
-    .clip video {
-      display: block;
+    .publication-venue { margin: 0.6rem auto 0.2rem; }
+    .result-video {
       width: 100%;
       height: auto;
+      display: block;
+      border: 1px solid #ddd;
       border-radius: 10px;
-      border: 1px solid var(--rule);
       background: #fff;
     }
-    .clip figcaption { margin-top: 8px; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
-    .clip figcaption b { color: var(--text); }
-    .clip-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    h2 { text-align: left; }
-    @media (max-width: 700px) {
-      .paper-head h1 { font-size: 1.8rem; }
-      .clip-pair { grid-template-columns: 1fr; gap: 0; }
-    }
+    .result-caption { margin-top: 0.6rem; color: #4a4a4a; font-size: 0.95rem; }
+    .results-block { margin-bottom: 2.5rem; }
+    .button[disabled] { opacity: 0.55; }
   </style>
 </head>
 <body>
 
-  <nav class="topnav">
-    <div class="nav-inner">
-      <a class="brand" href="../">Akash Ghimire</a>
-      <div class="nav-links">
-        <a href="../">Home</a>
-        <a href="../#publications">Publications</a>
-        <a href="../cv.pdf">CV</a>
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-menu is-active" style="box-shadow: none;">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="../" title="Akash Ghimire">
+        <span class="icon"><i class="fas fa-home"></i></span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title"><span class="dnerf">ReShade-GS</span>: Unbake to Reshade</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="../">Akash Ghimire</a>,</span>
+            <span class="author-block">Hang Zhou,</span>
+            <span class="author-block"><a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">University of Alberta</span>
+          </div>
+          <div class="is-size-6 publication-venue">Under submission</div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper (coming soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (coming soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#results" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-film"></i></span>
+                  <span>Results</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </nav>
+  </div>
+</section>
 
-  <main class="wide">
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" class="result-video" autoplay muted loop playsinline
+             poster="assets/poster/compose_bin.webp" width="1280" height="272">
+        <source src="assets/video/compose_bin.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+        <span class="dnerf">ReShade-GS</span> removes baked-in shadows from the materials and recovers compact light sources
+        such as the sun, so inserted objects cast matching shadows and the whole scene can be relit.
+      </h2>
+    </div>
+  </div>
+</section>
 
-    <header class="paper-head">
-      <span class="venue-tag">Under submission</span>
-      <h1><span class="name">ReShade-GS</span>: Unbake to Reshade</h1>
-      <p class="authors-line">
-        <a href="../">Akash Ghimire</a>, Hang Zhou,
-        <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a>
-      </p>
-      <p class="affil">University of Alberta</p>
-      <span class="soon">Paper and code coming soon</span>
-    </header>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            <span class="dnerf">ReShade-GS</span> recovers relightable Gaussian scenes from multi-view images captured under
+            compact high-intensity light, such as the sun. It recovers clean materials, free of baked-in shadows and highlights,
+            and scene lighting that reproduces the captured cast shadows. Together, these support relighting, material editing,
+            and object-scene composition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <p class="summary">
-      ReShade-GS recovers relightable Gaussian scenes from multi-view images captured under compact
-      high-intensity light, such as the sun. It recovers clean materials, free of baked-in shadows and highlights,
-      and scene lighting that reproduces the captured cast shadows. Together, these support relighting,
-      material editing, and object-scene composition.
-    </p>
+<section class="hero is-light is-small" id="results">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Real Captures</h2>
 
-    <section>
-      <h2>Real captures</h2>
-
-      <figure class="clip">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/poster/compose_bin.webp" width="1280" height="272">
-          <source src="assets/video/compose_bin.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>Object insertion and relighting.</b> Input, composition, and relighting. Inserted objects cast
-          shadows that follow the bin's shadow, and relighting removes most of the original shadow.</figcaption>
-      </figure>
-
-      <figure class="clip">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/poster/compose_park.webp" width="1280" height="268">
+      <div class="results-block">
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/compose_park.webp" width="1280" height="268">
           <source src="assets/video/compose_park.mp4" type="video/mp4">
         </video>
-        <figcaption><b>Park.</b> Added objects cast shadows that match the play structure's shadow under the recovered
-          light. When the scene is relit, no baked-in shadow remains from the original capture.</figcaption>
-      </figure>
+        <p class="result-caption"><b>Park.</b> Added objects cast shadows that match the play structure's shadow under the
+          recovered light. When the scene is relit, no baked-in shadow remains from the original capture.</p>
+      </div>
 
-      <figure class="clip">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/poster/scooter_relight.webp" width="1280" height="426">
+      <div class="results-block" style="margin-bottom: 0.5rem;">
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/scooter_relight.webp" width="1280" height="426">
           <source src="assets/video/scooter_relight.mp4" type="video/mp4">
         </video>
-        <figcaption><b>Scooter.</b> Left: input view. Top right: recovered albedo, roughness, and metallicity.
-          Bottom right: relighting under different lights, with no baked-in shadow.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2>Editing and relighting</h2>
-      <div class="clip-pair">
-        <figure class="clip">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/poster/kitchen_edit.webp" width="1280" height="632">
-            <source src="assets/video/kitchen_edit.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>Kitchen (Mip-NeRF 360).</b> The Lego is made red and more metallic, the Armadillo and Hotdog are
-            added, and the edited scene is relit under a new environment map.</figcaption>
-        </figure>
-        <figure class="clip">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/poster/relight_sunrise.webp" width="1100" height="550">
-            <source src="assets/video/relight_sunrise.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>Synthetic scenes under Sunrise.</b> Ground truth (top) and our render (bottom) for the same light.
-            Note the thin chair shadows and the shading on the figure.</figcaption>
-        </figure>
+        <p class="result-caption"><b>Scooter.</b> Left: input view. Top right: recovered albedo, roughness, and metallicity.
+          Bottom right: relighting under different lights, with no baked-in shadow.</p>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <footer>
-      <a href="../">&larr; Akash Ghimire</a> · University of Alberta
-    </footer>
-  </main>
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Editing and Relighting</h2>
+    <div class="columns is-centered">
+      <div class="column">
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/kitchen_edit.webp" width="1280" height="632">
+          <source src="assets/video/kitchen_edit.mp4" type="video/mp4">
+        </video>
+        <p class="result-caption"><b>Kitchen (Mip-NeRF 360).</b> The Lego is made red and more metallic, the Armadillo and
+          Hotdog are added, and the edited scene is relit under a new environment map.</p>
+      </div>
+      <div class="column">
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/relight_sunrise.webp" width="1100" height="550">
+          <source src="assets/video/relight_sunrise.mp4" type="video/mp4">
+        </video>
+        <p class="result-caption"><b>Synthetic scenes under Sunrise.</b> Ground truth (top) and our render (bottom) for the
+          same light. Note the thin chair shadows and the shading on the figure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="../" title="Akash Ghimire"><i class="fas fa-home"></i></a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This page is based on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page
+            template and is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
