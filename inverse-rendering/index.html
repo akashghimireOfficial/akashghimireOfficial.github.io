@@ -269,23 +269,23 @@
   <div class="hero-body">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Editing and Relighting</h2>
-      <div class="columns is-centered">
-        <div class="column">
-          <video class="result-video" autoplay muted loop playsinline preload="metadata"
-                 poster="assets/poster/kitchen_edit.webp" width="1280" height="632">
-            <source src="assets/video/kitchen_edit.mp4" type="video/mp4">
-          </video>
-          <p class="result-caption"><b>Kitchen (Mip-NeRF 360).</b> The Lego is made red and more metallic, the Armadillo and
-            Hotdog are added, and the edited scene is relit under a new environment map.</p>
-        </div>
-        <div class="column">
-          <video class="result-video" autoplay muted loop playsinline preload="metadata"
-                 poster="assets/poster/relight_sunrise.webp" width="1100" height="550">
-            <source src="assets/video/relight_sunrise.mp4" type="video/mp4">
-          </video>
-          <p class="result-caption"><b>Synthetic scenes under Sunrise.</b> Ground truth (top) and our render (bottom) for the
-            same light. Note the thin chair shadows and the shading on the figure.</p>
-        </div>
+      <div class="results-block">
+        <h3 class="title is-4">Material editing and object insertion</h3>
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/kitchen_edit.webp" width="1280" height="632">
+          <source src="assets/video/kitchen_edit.mp4" type="video/mp4">
+        </video>
+        <p class="result-caption"><b>Kitchen (Mip-NeRF 360).</b> The Lego is made red and more metallic, the Armadillo and
+          Hotdog are added, and the edited scene is relit under a new environment map.</p>
+      </div>
+      <div class="results-block">
+        <h3 class="title is-4">Relighting synthetic scenes</h3>
+        <video class="result-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/poster/relight_sunrise.webp" width="1100" height="550">
+          <source src="assets/video/relight_sunrise.mp4" type="video/mp4">
+        </video>
+        <p class="result-caption"><b>Synthetic scenes under Sunrise.</b> Ground truth (top) and our render (bottom) for the
+          same light. Note the thin chair shadows and the shading on the figure.</p>
       </div>
     </div>
   </div>
