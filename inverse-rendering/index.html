@@ -27,8 +27,49 @@
     .narrow-video { max-width: 78%; margin: 0 auto; }
     .section-intro { margin-bottom: 1.8rem; }
     h3.title.is-4 { margin-bottom: 0.9rem; }
+    .baselines { margin: -0.6rem 0 2rem; text-align: center; color: #363636; }
+    .baselines .venue { color: #6b6b6b; }
+    .baselines .sep { color: #b5b5b5; margin: 0 0.5rem; }
+    .cmp-controls { margin-bottom: 0.9rem; }
+    .cmp-controls .buttons { margin-bottom: 0.4rem; justify-content: center; }
+    .cmp-controls .button { margin-bottom: 0.35rem; }
+    .cmp {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      aspect-ratio: 760 / 520;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .cmp:focus-visible { outline: 3px solid #485fc7; outline-offset: 2px; }
+    .cmp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .cmp-top { clip-path: inset(0 50% 0 0); }
+    .cmp-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
+      background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); pointer-events: none;
+    }
+    .cmp-knob {
+      position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+      display: flex; align-items: center; justify-content: center; color: #363636; font-size: 0.95rem;
+    }
+    .cmp-tag {
+      position: absolute; top: 10px; padding: 3px 9px; border-radius: 4px; font-size: 0.82rem;
+      background: rgba(0, 0, 0, 0.62); color: #fff; pointer-events: none;
+    }
+    .cmp-tag-l { left: 10px; }
+    .cmp-tag-r { right: 10px; }
+    .cmp-hint { text-align: center; color: #7a7a7a; font-size: 0.85rem; margin-top: 0.4rem; }
     @media (max-width: 768px) {
       .narrow-video { max-width: 100%; }
+      .cmp-tag { font-size: 0.72rem; top: 6px; }
       .publication-title { font-size: 2.1rem !important; }
       .content.has-text-justified { text-align: left !important; }
     }
@@ -123,8 +164,8 @@
 
       <div class="results-block">
         <video class="result-video" autoplay muted loop playsinline preload="metadata"
-               poster="assets/poster/compose_park.webp" width="1280" height="268">
-          <source src="assets/video/compose_park.mp4" type="video/mp4">
+               poster="assets/poster/park_composition.webp" width="1280" height="260">
+          <source src="assets/video/park_composition.mp4" type="video/mp4">
         </video>
         <p class="result-caption"><b>Park.</b> Added objects cast shadows that match the play structure's shadow under the
           recovered light. When the scene is relit, no baked-in shadow remains from the original capture.</p>
@@ -145,27 +186,49 @@
 <section class="section" id="comparisons">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Comparisons</h2>
-    <p class="has-text-centered section-intro">
-      We compare with four recent inverse rendering methods: RobIR, IRGS, RadioGS, and MatSpray.
+    <p class="baselines">
+      <b>RobIR</b> <span class="venue">(NeurIPS 2024)</span><span class="sep">&middot;</span>
+      <b>IRGS</b> <span class="venue">(CVPR 2025)</span><span class="sep">&middot;</span>
+      <b>RadioGS</b> <span class="venue">(ICLR 2026)</span><span class="sep">&middot;</span>
+      <b>MatSpray</b> <span class="venue">(CVPR 2026)</span>
     </p>
+
+    <div class="results-block">
+      <h3 class="title is-4">Interactive comparison</h3>
+      <div class="cmp-controls">
+        <div class="buttons" id="cmp-scenes" role="group" aria-label="Example"></div>
+        <div class="buttons" id="cmp-methods" role="group" aria-label="Compare with"></div>
+      </div>
+      <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="Comparison divider" aria-valuemin="0"
+           aria-valuemax="100" aria-valuenow="50">
+        <img class="cmp-img" id="cmp-ours" alt="Ours">
+        <img class="cmp-img cmp-top" id="cmp-base" alt="">
+        <div class="cmp-line" id="cmp-line"><div class="cmp-knob"><i class="fas fa-arrows-left-right"></i></div></div>
+        <span class="cmp-tag cmp-tag-l" id="cmp-tag-l"></span>
+        <span class="cmp-tag cmp-tag-r">Ours</span>
+      </div>
+      <p class="cmp-hint">Drag the divider (or use the arrow keys): the selected method is on the left, ours is on the right.</p>
+      <p class="result-caption" id="cmp-caption"></p>
+    </div>
 
     <div class="results-block">
       <h3 class="title is-4">Composition and relighting on a real capture</h3>
       <video class="result-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/poster/compare_bin.webp" width="1280" height="464">
-        <source src="assets/video/compare_bin.mp4" type="video/mp4">
+             poster="assets/poster/bin_comparison.webp" width="1280" height="464">
+        <source src="assets/video/bin_comparison.mp4" type="video/mp4">
       </video>
       <p class="result-caption">Each method inserts the same objects at the same places; the bottom row switches between
-        IRGS, RadioGS, and MatSpray. Ours casts shadows that follow the bin's shadow and removes most of the original shadow
-        after relighting. RobIR is not included, as it represents the scene with an implicit neural field.</p>
+        IRGS (CVPR 2025), RadioGS (ICLR 2026), and MatSpray (CVPR 2026). Ours casts shadows that follow the bin's shadow and
+        removes most of the original shadow after relighting. RobIR is not included, as it represents the scene with an
+        implicit neural field.</p>
     </div>
 
     <div class="results-block">
       <h3 class="title is-4">Material decomposition</h3>
       <div class="narrow-video">
         <video class="result-video" autoplay muted loop playsinline preload="metadata"
-               poster="assets/poster/decomp_wooden_table.webp" width="1000" height="658">
-          <source src="assets/video/decomp_wooden_table.mp4" type="video/mp4">
+               poster="assets/poster/wooden_table_decomposition.webp" width="1100" height="742">
+          <source src="assets/video/wooden_table_decomposition.mp4" type="video/mp4">
         </video>
         <p class="result-caption"><b>Wooden table (synthetic).</b> Every baseline leaves the cast shadow in its albedo, while
           ours reproduces it through visibility.</p>
@@ -175,8 +238,8 @@
     <div class="results-block">
       <h3 class="title is-4">Relighting</h3>
       <video class="result-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/poster/relight_kettle.webp" width="1280" height="616">
-        <source src="assets/video/relight_kettle.mp4" type="video/mp4">
+             poster="assets/poster/kettle_relighting.webp" width="1280" height="624">
+        <source src="assets/video/kettle_relighting.mp4" type="video/mp4">
       </video>
       <p class="result-caption"><b>Kettle (synthetic, metallic)</b> under the Bridge, Forest, and Sunrise maps. RobIR and
         RadioGS assume dielectrics and miss the reflections. MatSpray shows them, but loses the wood grain. Ours keeps
@@ -186,8 +249,8 @@
     <div class="results-block">
       <h3 class="title is-4">Object insertion</h3>
       <video class="result-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/poster/compose_synthetic.webp" width="1280" height="404">
-        <source src="assets/video/compose_synthetic.mp4" type="video/mp4">
+             poster="assets/poster/wooden_table_insertion.webp" width="1280" height="420">
+        <source src="assets/video/wooden_table_insertion.mp4" type="video/mp4">
       </video>
       <p class="result-caption"><b>Wooden table (synthetic).</b> Our inserted objects cast sharp shadows that follow the
         table shadow, while those of the other methods cast almost none. RobIR is not included, as it represents the scene
@@ -240,6 +303,85 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var NAMES = {
+    gt: 'Ground truth', input: 'Captured photo',
+    irgs: 'IRGS (CVPR 2025)', radiogs: 'RadioGS (ICLR 2026)', matspray: 'MatSpray (CVPR 2026)'
+  };
+  var SCENES = [
+    { id: 'hotdog_albedo', label: 'Hotdog: albedo', ref: 'gt', w: 760, h: 520,
+      caption: '<b>Hotdog (Synthetic4Relight), albedo.</b> IRGS and RadioGS leave shading on the plate. Ours recovers a nearly uniform plate, close to the ground truth.' },
+    { id: 'hotdog_roughness', label: 'Hotdog: roughness', ref: 'gt', w: 760, h: 520,
+      caption: '<b>Hotdog (Synthetic4Relight), roughness.</b> Ours recovers a clean roughness close to the ground truth.' },
+    { id: 'hotdog_light1', label: 'Hotdog: relit (Env 12)', ref: 'gt', w: 760, h: 520,
+      caption: '<b>Hotdog relit under Env 12.</b> The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' },
+    { id: 'hotdog_light2', label: 'Hotdog: relit (Env 6)', ref: 'gt', w: 760, h: 520,
+      caption: '<b>Hotdog relit under Env 6.</b> The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' },
+    { id: 'bin_composition', label: 'Real capture: composition', ref: 'input', w: 942, h: 530,
+      caption: '<b>Real capture, object composition.</b> Each method inserts the same objects at the same places. Ours casts shadows that follow the bin\'s shadow in the captured photo.' },
+    { id: 'bin_relit', label: 'Real capture: relit', ref: 'input', w: 942, h: 530,
+      caption: '<b>Real capture, relit.</b> After relighting, ours removes most of the original shadow of the bin that is visible in the captured photo.' }
+  ];
+  var BASE = 'assets/compare/';
+  var box = document.getElementById('cmp'), top = document.getElementById('cmp-base'), ours = document.getElementById('cmp-ours');
+  var line = document.getElementById('cmp-line'), tagL = document.getElementById('cmp-tag-l');
+  var sceneBox = document.getElementById('cmp-scenes'), methodBox = document.getElementById('cmp-methods');
+  var caption = document.getElementById('cmp-caption');
+  var scene = SCENES[0], method = 'irgs', pos = 50;
+
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    top.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+    line.style.left = pos + '%';
+    box.setAttribute('aria-valuenow', Math.round(pos));
+  }
+  function button(label, active, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'button is-small is-rounded' + (active ? ' is-dark' : '');
+    b.textContent = label;
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function render() {
+    sceneBox.innerHTML = '';
+    SCENES.forEach(function (sc) {
+      sceneBox.appendChild(button(sc.label, sc === scene, function () {
+        if (method === 'gt' || method === 'input') method = sc.ref;
+        scene = sc; render();
+      }));
+    });
+    methodBox.innerHTML = '';
+    [scene.ref, 'irgs', 'radiogs', 'matspray'].forEach(function (m) {
+      methodBox.appendChild(button(NAMES[m], m === method, function () { method = m; render(); }));
+    });
+    box.style.aspectRatio = scene.w + ' / ' + scene.h;
+    ours.src = BASE + scene.id + '/ours.jpg';
+    top.src = BASE + scene.id + '/' + method + '.jpg';
+    top.alt = NAMES[method];
+    tagL.textContent = NAMES[method];
+    caption.innerHTML = scene.caption;
+    [scene.ref, 'irgs', 'radiogs', 'matspray'].forEach(function (m) { new Image().src = BASE + scene.id + '/' + m + '.jpg'; });
+  }
+  function fromEvent(e) {
+    var r = box.getBoundingClientRect();
+    setPos((e.clientX - r.left) / r.width * 100);
+  }
+  var dragging = false;
+  box.addEventListener('pointerdown', function (e) { dragging = true; box.setPointerCapture(e.pointerId); fromEvent(e); });
+  box.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+  box.addEventListener('pointerup', function () { dragging = false; });
+  box.addEventListener('pointercancel', function () { dragging = false; });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { setPos(pos - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(pos + 5); e.preventDefault(); }
+  });
+  render(); setPos(50);
+})();
+</script>
 
 </body>
 </html>
