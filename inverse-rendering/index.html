@@ -33,6 +33,10 @@
     .cmp-controls { margin-bottom: 0.9rem; }
     .cmp-controls .buttons { margin-bottom: 0.4rem; justify-content: center; }
     .cmp-controls .button { margin-bottom: 0.35rem; }
+    .cmp-label {
+      width: 7.6rem; margin: 0 0.5rem 0.35rem 0; text-align: right; white-space: nowrap;
+      color: #7a7a7a; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+    }
     .cmp {
       position: relative;
       width: 100%;
@@ -70,6 +74,7 @@
     @media (max-width: 768px) {
       .narrow-video { max-width: 100%; }
       .cmp-tag { font-size: 0.72rem; top: 6px; }
+      .cmp-label { width: 100%; text-align: center; margin-right: 0; }
       .publication-title { font-size: 2.1rem !important; }
       .content.has-text-justified { text-align: left !important; }
     }
@@ -196,7 +201,8 @@
     <div class="results-block">
       <h3 class="title is-4">Interactive comparison</h3>
       <div class="cmp-controls">
-        <div class="buttons" id="cmp-scenes" role="group" aria-label="Example"></div>
+        <div class="buttons" id="cmp-scenes" role="group" aria-label="Scene"></div>
+        <div class="buttons" id="cmp-maps" role="group" aria-label="Map"></div>
         <div class="buttons" id="cmp-methods" role="group" aria-label="Compare with"></div>
       </div>
       <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="Comparison divider" aria-valuemin="0"
@@ -307,29 +313,42 @@
 <script>
 (function () {
   var NAMES = {
-    gt: 'Ground truth', input: 'Captured photo',
-    irgs: 'IRGS (CVPR 2025)', radiogs: 'RadioGS (ICLR 2026)', matspray: 'MatSpray (CVPR 2026)'
+    gt: 'Ground truth', robir: 'RobIR (NeurIPS 2024)', irgs: 'IRGS (CVPR 2025)',
+    radiogs: 'RadioGS (ICLR 2026)', matspray: 'MatSpray (CVPR 2026)'
   };
-  var SCENES = [
-    { id: 'hotdog_albedo', label: 'Hotdog: albedo', ref: 'gt', w: 760, h: 520,
-      caption: '<b>Hotdog (Synthetic4Relight), albedo.</b> IRGS and RadioGS leave shading on the plate. Ours recovers a nearly uniform plate, close to the ground truth.' },
-    { id: 'hotdog_roughness', label: 'Hotdog: roughness', ref: 'gt', w: 760, h: 520,
-      caption: '<b>Hotdog (Synthetic4Relight), roughness.</b> Ours recovers a clean roughness close to the ground truth.' },
-    { id: 'hotdog_light1', label: 'Hotdog: relit (Env 12)', ref: 'gt', w: 760, h: 520,
-      caption: '<b>Hotdog relit under Env 12.</b> The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' },
-    { id: 'hotdog_light2', label: 'Hotdog: relit (Env 6)', ref: 'gt', w: 760, h: 520,
-      caption: '<b>Hotdog relit under Env 6.</b> The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' },
-    { id: 'bin_composition', label: 'Real capture: composition', ref: 'input', w: 942, h: 530,
-      caption: '<b>Real capture, object composition.</b> Each method inserts the same objects at the same places. Ours casts shadows that follow the bin\'s shadow in the captured photo.' },
-    { id: 'bin_relit', label: 'Real capture: relit', ref: 'input', w: 942, h: 530,
-      caption: '<b>Real capture, relit.</b> After relighting, ours removes most of the original shadow of the bin that is visible in the captured photo.' }
+  var SUN_MAPS = [
+    { id: 'albedo', label: 'Albedo',
+      text: 'The baselines keep the cast shadow in the albedo or blur the paving texture. Ours removes the shadow and keeps the texture.' },
+    { id: 'roughness', label: 'Roughness',
+      text: 'The cast shadow leaves a bright patch in the RadioGS roughness. Ours shows no shadow imprint.' },
+    { id: 'relit_bridge', label: 'Relit (Bridge)',
+      text: 'Most baselines carry the original sun shadow into the relit image. Ours drops it, as in the ground truth.' },
+    { id: 'relit_sunrise', label: 'Relit (Sunrise)',
+      text: 'Under a new environment map the original sun shadow should disappear. Ours drops it, while RadioGS and MatSpray keep it.' }
   ];
-  var BASE = 'assets/compare/';
+  var SCENES = [
+    { id: 'bicycle', label: 'Bicycle', w: 655, h: 685, name: 'Bicycle (synthetic, sunlit), view 110',
+      methods: ['robir', 'radiogs', 'matspray'], maps: SUN_MAPS },
+    { id: 'wooden_table', label: 'Wooden table', w: 595, h: 514, name: 'Wooden table (synthetic, sunlit), view 52',
+      methods: ['robir', 'radiogs', 'matspray'], maps: SUN_MAPS },
+    { id: 'hotdog15', label: 'Hotdog', w: 760, h: 520, name: 'Hotdog (Synthetic4Relight), view 15',
+      methods: ['irgs', 'radiogs', 'matspray'], maps: [
+        { id: 'albedo', label: 'Albedo',
+          text: 'IRGS and RadioGS leave shading on the plate. Ours recovers a nearly uniform plate, close to the ground truth.' },
+        { id: 'roughness', label: 'Roughness',
+          text: 'The baselines spread high roughness over the plate. Ours keeps the plate glossy and the buns rough, as in the ground truth.' },
+        { id: 'env12', label: 'Relit (Env 12)',
+          text: 'The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' },
+        { id: 'env6', label: 'Relit (Env 6)',
+          text: 'The MatSpray plate turns streaky after relighting, while ours stays closest to the ground truth.' }
+      ] }
+  ];
+  var BASE = 'assets/compare/', MAX_H = 560;
   var box = document.getElementById('cmp'), top = document.getElementById('cmp-base'), ours = document.getElementById('cmp-ours');
   var line = document.getElementById('cmp-line'), tagL = document.getElementById('cmp-tag-l');
-  var sceneBox = document.getElementById('cmp-scenes'), methodBox = document.getElementById('cmp-methods');
-  var caption = document.getElementById('cmp-caption');
-  var scene = SCENES[0], method = 'irgs', pos = 50;
+  var sceneBox = document.getElementById('cmp-scenes'), mapBox = document.getElementById('cmp-maps');
+  var methodBox = document.getElementById('cmp-methods'), caption = document.getElementById('cmp-caption');
+  var scene = SCENES[0], mapIdx = 0, method = 'radiogs', pos = 50;
 
   function setPos(p) {
     pos = Math.max(0, Math.min(100, p));
@@ -346,25 +365,36 @@
     b.addEventListener('click', onClick);
     return b;
   }
+  function row(el, label, items) {
+    el.innerHTML = '';
+    var l = document.createElement('span');
+    l.className = 'cmp-label'; l.textContent = label;
+    el.appendChild(l);
+    items.forEach(function (b) { el.appendChild(b); });
+  }
   function render() {
-    sceneBox.innerHTML = '';
-    SCENES.forEach(function (sc) {
-      sceneBox.appendChild(button(sc.label, sc === scene, function () {
-        if (method === 'gt' || method === 'input') method = sc.ref;
-        scene = sc; render();
-      }));
-    });
-    methodBox.innerHTML = '';
-    [scene.ref, 'irgs', 'radiogs', 'matspray'].forEach(function (m) {
-      methodBox.appendChild(button(NAMES[m], m === method, function () { method = m; render(); }));
-    });
+    var choices = ['gt'].concat(scene.methods), map = scene.maps[mapIdx], dir = BASE + scene.id + '_' + map.id + '/';
+    row(sceneBox, 'Scene', SCENES.map(function (sc) {
+      return button(sc.label, sc === scene, function () {
+        scene = sc;
+        if (scene.methods.indexOf(method) < 0 && method !== 'gt') method = 'radiogs';
+        render();
+      });
+    }));
+    row(mapBox, 'Map', scene.maps.map(function (mp, i) {
+      return button(mp.label, i === mapIdx, function () { mapIdx = i; render(); });
+    }));
+    row(methodBox, 'Compare with', choices.map(function (m) {
+      return button(NAMES[m], m === method, function () { method = m; render(); });
+    }));
     box.style.aspectRatio = scene.w + ' / ' + scene.h;
-    ours.src = BASE + scene.id + '/ours.jpg';
-    top.src = BASE + scene.id + '/' + method + '.jpg';
+    box.style.maxWidth = Math.min(800, Math.round(MAX_H * scene.w / scene.h)) + 'px';
+    ours.src = dir + 'ours.jpg';
+    top.src = dir + method + '.jpg';
     top.alt = NAMES[method];
     tagL.textContent = NAMES[method];
-    caption.innerHTML = scene.caption;
-    [scene.ref, 'irgs', 'radiogs', 'matspray'].forEach(function (m) { new Image().src = BASE + scene.id + '/' + m + '.jpg'; });
+    caption.innerHTML = '<b>' + scene.name + ' &middot; ' + map.label + '.</b> ' + map.text;
+    choices.forEach(function (m) { new Image().src = dir + m + '.jpg'; });
   }
   function fromEvent(e) {
     var r = box.getBoundingClientRect();
