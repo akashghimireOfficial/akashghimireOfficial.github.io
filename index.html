@@ -13,25 +13,41 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
     <style>
-      /* Text badge for a paper without a figure (same size as an image thumbnail). */
-      .thumb-badge {
+      /* Wide figure thumbnails (method pipelines) instead of square hover thumbnails. */
+      .paper { grid-template-columns: 300px minmax(0, 1fr); }
+      .paper-media { padding: 14px 16px; }
+      .paper-info { padding: 10px 16px 10px 4px; }
+      .thumb {
         width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        background-color: #dbe9f8;
-        color: var(--text);
-        text-align: center;
+        height: auto;
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #fff;
       }
-      .thumb-badge .acronym { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
-      .thumb-badge .sub { font-size: 12px; margin-top: 4px; }
-      .misc-links div { margin: 2px 0; }
+      .paper-desc { margin-top: 10px; }
+
+      /* Education, scholarships, and teaching: one row per item, dates on the right. */
+      .cv-section { padding: 22px 16px 4px; }
+      .cv-list { padding: 4px 16px 8px; }
+      .cv-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 24px;
+        padding: 7px 0;
+      }
+      .cv-when { white-space: nowrap; text-align: right; }
+      .cv-detail { margin-top: 2px; }
+
       @media (max-width: 640px) {
-        .thumb-badge .acronym { font-size: 20px; }
-        .thumb-badge .sub { font-size: 10px; }
+        .paper { grid-template-columns: minmax(0, 1fr); }
+        .paper-media { padding: 14px 16px 0; }
+        .thumb { max-width: 440px; }
+        .paper-info { padding: 8px 16px 14px; }
+        .cv-section { padding: 18px 16px 2px; }
+        .cv-item { flex-direction: column; gap: 2px; }
+        .cv-when { text-align: left; }
       }
     </style>
   </head>
@@ -43,11 +59,16 @@
           <h1 class="name">Akash Ghimire</h1>
           <p>
             I'm an M.Sc. student in Electrical and Computer Engineering at the <a href="https://www.ualberta.ca/">University of Alberta</a>,
-            where I work with <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a> in the Vision and Learning Lab on 3D computer vision and graphics.
+            advised by <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a> in the Vision and Learning Lab.
           </p>
           <p>
-            Before that, I did my B.S.E. in Integrated System Engineering at Inha University in South Korea,
-            where I worked on human action recognition and pose estimation with Hakil Kim.
+            I work on 3D computer vision and graphics, mainly inverse rendering: recovering the geometry, materials, and lighting
+            of real scenes from images so that they can be relit and edited. My current work looks at scenes lit by strong,
+            compact sources such as direct sunlight, and at feed-forward models that recover materials and lighting in a single pass.
+          </p>
+          <p>
+            Previously, I received my B.S.E. in Integrated System Engineering from Inha University in South Korea,
+            where I worked with Hakil Kim on human action recognition and pose estimation.
           </p>
           <p>
             <strong>I am applying to Ph.D. programs starting in Fall 2027.</strong>
@@ -70,22 +91,15 @@
         <h2>Research</h2>
         <p>
           I'm interested in 3D computer vision, feed-forward 3D reconstruction, inverse rendering, physically based rendering,
-          and generative AI. Most of my current work is about recovering the geometry, materials, and lighting of real scenes
-          from images, so that they can be relit and edited. Some papers are <span class="highlight">highlighted</span>.
+          and generative AI. Representative work is <span class="highlight">highlighted</span>.
         </p>
       </section>
 
       <section class="papers">
       <article class="paper highlighted">
         <div class="paper-media">
-          <div class="one">
-            <div class="two">
-              <video muted loop playsinline preload="none">
-                <source src="images/ir_thumb_hover.mp4" type="video/mp4">
-              </video>
-            </div>
-            <img src="images/ir_thumb_input.jpg" alt="A sunlit real capture; on hover, inserted objects and relighting" width="160" height="160">
-          </div>
+          <a href="inverse-rendering/"><img class="thumb" src="images/thumb_inverse_rendering.png" width="600" height="450"
+             alt="Method overview: material distillation from a diffusion model, then compact light recovery for relighting"></a>
         </div>
         <div class="paper-info">
           <a href="inverse-rendering/" class="papertitle">Inverse Rendering under Compact High-Intensity Light</a>
@@ -98,75 +112,100 @@
       </article>
       <article class="paper">
         <div class="paper-media">
-          <div class="one">
-            <div class="thumb-badge"><span class="acronym">SSRT</span><span class="sub">Skeleton + RGB</span></div>
-          </div>
+          <a href="https://doi.org/10.1109/ACCESS.2023.3278974"><img class="thumb" src="images/thumb_ssrt.jpg" width="600" height="242"
+             alt="SSRT architecture: skeleton and RGB encoders fused by cross transformers"></a>
         </div>
         <div class="paper-info">
           <a href="https://doi.org/10.1109/ACCESS.2023.3278974" class="papertitle">SSRT: A Sequential Skeleton RGB Transformer to Recognize Fine-Grained Human-Object Interactions and Action Recognition</a>
           <div class="paper-authors"><strong>Akash Ghimire</strong>, Vijay Kakani, Hakil Kim</div>
           <div class="paper-venue"><em>IEEE Access</em>, 2023</div>
-          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10130506">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2023.3278974">DOI</a></div>
+          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10130506">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2023.3278974">DOI</a> / <a href="https://github.com/akashghimireOfficial/SSRT">code</a></div>
           <p class="paper-desc">Skeleton and RGB streams, fused with transformer cross-attention, recognize fine-grained human–object
             interactions that share similar motion.</p>
         </div>
       </article>
       <article class="paper">
         <div class="paper-media">
-          <div class="one">
-            <img src="images/fall_thumb.jpg" alt="Pose estimation on real-world surveillance footage" width="160" height="160">
-          </div>
+          <a href="https://doi.org/10.1109/ACCESS.2022.3203174"><img class="thumb" src="images/thumb_fall.jpg" width="600" height="363"
+             alt="AlphaPose, DCPose, and OpenPose on real surveillance footage"></a>
         </div>
         <div class="paper-info">
           <a href="https://doi.org/10.1109/ACCESS.2022.3203174" class="papertitle">Exploring Human Pose Estimation and the Usage of Synthetic Data for Elderly Fall Detection in Real-World Surveillance</a>
           <div class="paper-authors">Sardor Juraev*, <strong>Akash Ghimire</strong>*, Jumabek Alikhanov, Vijay Kakani, Hakil Kim</div>
           <div class="paper-venue"><em>IEEE Access</em>, 2022 &nbsp;(* equal contribution)</div>
-          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9870817">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2022.3203174">DOI</a></div>
+          <div class="paper-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9870817">paper</a> / <a href="https://doi.org/10.1109/ACCESS.2022.3203174">DOI</a> / <a href="https://github.com/akashghimireOfficial/Topdown-and-Bottom-Up-Pose-Estimators">code</a></div>
           <p class="paper-desc">A benchmark of top-down and bottom-up pose estimators on real surveillance footage of elderly people,
             with synthetic data to improve fall detection.</p>
         </div>
       </article>
       </section>
 
-      <section class="section-header">
-        <h2>Miscellanea</h2>
+      <section class="cv-section">
+        <h2>Education</h2>
       </section>
+      <div class="cv-list">
+        <div class="cv-item">
+          <div>
+            <strong>University of Alberta</strong>, Edmonton, Canada
+            <div class="cv-detail">M.Sc. in Electrical and Computer Engineering (thesis-based). Supervisor: <a href="https://www.ece.ualberta.ca/~lcheng5/">Li Cheng</a></div>
+          </div>
+          <div class="cv-when">Sep 2024 – Sep 2027 (expected)</div>
+        </div>
+        <div class="cv-item">
+          <div>
+            <strong>Inha University</strong>, Incheon, South Korea
+            <div class="cv-detail">B.S.E. (Honours) in Integrated System Engineering. Research advisor: Hakil Kim</div>
+          </div>
+          <div class="cv-when">Sep 2019 – Feb 2024</div>
+        </div>
+      </div>
 
-      <section class="papers">
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #c8e0f4;">
-            <h2>Education</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-          <div>M.Sc., Electrical and Computer Engineering, <a href="https://www.ualberta.ca/">University of Alberta</a>, 2024 – 2027 (expected)</div>
-          <div>B.S.E., Integrated System Engineering, Inha University, 2019 – 2024</div>
-        </div>
-      </div>
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #f6d3a8;">
-            <h2>Awards</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-          <div>Stanley G. Jones Master's Scholarship, University of Alberta, 2024</div>
-          <div>Merit-based scholarships in every year of study, Inha University, 2019 – 2024</div>
-        </div>
-      </div>
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #edd892;">
-            <h2>Teaching</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-          <div>Teaching Assistant, Python Programming, Inha University, 2023</div>
-          <div>Tutor, Computer Programming (C and Python), Inha University, 2020</div>
-        </div>
-      </div>
+      <section class="cv-section">
+        <h2>Scholarships</h2>
       </section>
+      <div class="cv-list">
+        <div class="cv-item">
+          <div>
+            <strong>Stanley G. Jones Master's Scholarship</strong>, University of Alberta
+            <div class="cv-detail">Applied Electrical and Computer Engineering</div>
+          </div>
+          <div class="cv-when">2024</div>
+        </div>
+        <div class="cv-item">
+          <div>
+            <strong>Entrance and Academic-Excellence Scholarships</strong>, Inha University
+            <div class="cv-detail">Merit-based entrance scholarship for two years, then full academic-excellence scholarships for two years</div>
+          </div>
+          <div class="cv-when">2019 – 2024</div>
+        </div>
+      </div>
+
+      <section class="cv-section">
+        <h2>Teaching</h2>
+      </section>
+      <div class="cv-list">
+        <div class="cv-item">
+          <div>
+            <strong>Teaching Assistant</strong>, University of Alberta
+            <div class="cv-detail">ECE 442: Introduction to Multimedia Signal Processing</div>
+          </div>
+          <div class="cv-when">Winter 2026, Winter 2027</div>
+        </div>
+        <div class="cv-item">
+          <div>
+            <strong>Teaching Assistant</strong>, Inha University
+            <div class="cv-detail">Python Programming</div>
+          </div>
+          <div class="cv-when">Feb 2023 – Jun 2023</div>
+        </div>
+        <div class="cv-item">
+          <div>
+            <strong>Tutor</strong>, Inha University
+            <div class="cv-detail">Computer Programming (C and Python)</div>
+          </div>
+          <div class="cv-when">Sep 2020 – Jan 2021</div>
+        </div>
+      </div>
 
       <footer class="site-footer">
         <p>
@@ -174,33 +213,5 @@
         </p>
       </footer>
     </main>
-
-    <script>
-      document.querySelectorAll('.paper').forEach(function(card) {
-        var thumb = card.querySelector('.one');
-        if (!thumb) return;
-        var video = thumb.querySelector('.two video');
-        if (video && window.matchMedia('(hover: hover)').matches) {
-          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
-          card.addEventListener('mouseleave', function() { video.pause(); });
-        }
-        var moved = false;
-        thumb.addEventListener('touchstart', function() { moved = false; }, {passive: true});
-        thumb.addEventListener('touchmove', function() { moved = true; }, {passive: true});
-        thumb.addEventListener('touchend', function() {
-          if (moved) return;
-          var active = !card.classList.contains('hover-active');
-          document.querySelectorAll('.paper.hover-active').forEach(function(other) {
-            other.classList.remove('hover-active');
-            var ov = other.querySelector('.two video');
-            if (ov) ov.pause();
-          });
-          if (active) {
-            card.classList.add('hover-active');
-            if (video) video.play().catch(function() {});
-          }
-        }, {passive: true});
-      });
-    </script>
   </body>
 </html>
