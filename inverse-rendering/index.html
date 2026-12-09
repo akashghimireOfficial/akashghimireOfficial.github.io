@@ -21,6 +21,14 @@
       border-radius: 10px;
       background: #fff;
     }
+    .result-figure {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+    }
     .result-caption { margin-top: 0.6rem; color: #4a4a4a; font-size: 0.95rem; }
     .results-block { margin-bottom: 2.5rem; }
     .results-block:last-child { margin-bottom: 0.5rem; }
@@ -158,6 +166,57 @@
           </p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="problem" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The Problem</h2>
+    <p class="section-intro has-text-centered">Inverse rendering separates a scene into geometry, materials, and lighting.
+      Under compact high-intensity light, two things make this especially hard.</p>
+
+    <div class="results-block">
+      <h3 class="title is-4">1. Shadow or albedo?</h3>
+      <img class="result-figure" src="assets/problem/shadow_or_albedo.jpg" width="1856" height="804" loading="lazy"
+           alt="Albedo times visibility equals the image, once with the shadow cast by the light and once with the shadow baked into the albedo">
+      <p class="result-caption">In this simplified view, an image is the albedo multiplied by the visibility of the light.
+        A shadow cast by the light (top) and the same shadow baked into the albedo (bottom) produce the same image, so a dark
+        region can be explained either way. Under compact high-intensity light, shadows are darker and highlights more
+        intense, which makes this ambiguity especially severe.</p>
+    </div>
+
+    <div class="results-block">
+      <h3 class="title is-4">2. Compact sources are hard to recover</h3>
+      <img class="result-figure" src="assets/problem/compact_sources.jpg" width="1714" height="714" loading="lazy"
+           alt="City and Studio 1 environment maps, their log-tone views, and a zoom on the compact sources at 64 by 128 texels">
+      <p class="result-caption">The sun in City and the lamps in Studio 1 (orange boxes) are tiny, yet far brighter than
+        the rest of the map, as the log-tone view shows. The sun spans about 0.53&deg;, less than one texel of a
+        64&nbsp;&times;&nbsp;128 environment map, whose texels are about 2.8&deg; apart (right). Rays sampled during
+        optimization hit such a source too rarely to recover its intensity reliably, and small errors in its intensity or
+        direction give soft, missing, or displaced shadows.</p>
+    </div>
+
+    <div class="results-block">
+      <h3 class="title is-4">3. How existing methods fail</h3>
+      <img class="result-figure" src="assets/problem/existing_methods.jpg" width="2168" height="1208" loading="lazy"
+           alt="Albedo, visibility, and render of the ground truth, RadioGS, RobIR, and MatSpray on the Elephant scene">
+      <p class="result-caption"><b>Elephant (synthetic, sunlit).</b> RadioGS bakes the shadow into the albedo. RobIR
+        removes the shadow, but the paving texture with it, because its learned visibility absorbs both. MatSpray bakes the
+        shadow back into the albedo. Unless the recovered light can cast the shadow through occlusion, darkening the albedo
+        is often the easier way to fit the input images.</p>
+    </div>
+
+    <div class="results-block">
+      <h3 class="title is-4">Our approach</h3>
+      <a href="assets/problem/pipeline.jpg"><img class="result-figure" src="assets/problem/pipeline.jpg" width="1959"
+         height="433" loading="lazy" alt="Pipeline: material distillation from a diffusion model, then compact light recovery"></a>
+      <p class="result-caption">We reconstruct the geometry with 2D Gaussian surfels, then recover the materials, then the
+        lighting. <b>Materials.</b> We treat albedo recovery as de-lighting: the albedo starts from the input images, and a
+        pretrained diffusion prior is distilled into the Gaussian materials to remove shadows and highlights while keeping
+        the texture. <b>Lighting.</b> Instead of relying on sampled rays to hit compact sources, we select candidates from a
+        recovered HDR environment map and evaluate each as a directional light with a learned direction offset. Cast shadows
+        and reflections then come from the recovered lighting and ray-traced occlusion, not from the albedo.</p>
     </div>
   </div>
 </section>
